@@ -4,9 +4,21 @@
  * Shared shell language switcher - the one language control for every page.
  * It reads and writes the shared language state; `variant` changes only the
  * palette and `compact` selects the smaller rail used by sub-app headers.
+ *
+ * Keyboard contract: the trigger is an ordinary button; ArrowDown/ArrowUp opens
+ * the menu and moves into it, Enter/Space enters on open, arrow keys plus
+ * Home/End move between options, Escape closes and restores trigger focus, and
+ * Tab leaves the menu (closing it first so focus never stays in hidden content).
  */
 
-import { useEffect, useRef, useState } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type MouseEvent as ReactMouseEvent,
+} from "react";
 import { Check, ChevronDown, Languages } from "lucide-react";
 import { LANGUAGES, type Lang } from "@/i18n/config";
 import { useLang } from "@/i18n/LanguageProvider";
@@ -41,45 +53,111 @@ export default function LanguageSwitcher({
 }) {
   const { lang, setLang, t } = useLang();
   const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const enterOnOpen = useRef(false);
+  const triggerId = useId();
+  const menuId = useId();
   const styles = STYLES[variant];
   const size = compact ? "h-9 gap-1 px-2.5 text-xs" : "h-11 gap-1.5 px-3 text-sm";
   const iconSize = compact ? "h-3.5 w-3.5" : "h-4 w-4";
 
+  const options = () =>
+    Array.from(menuRef.current?.querySelectorAll<HTMLButtonElement>('button[role="menuitemradio"]') ?? []);
+
   useEffect(() => {
     if (!open) return;
     const onDocClick = (event: MouseEvent) => {
-      if (ref.current && !ref.current.contains(event.target as Node)) setOpen(false);
-    };
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false);
     };
     document.addEventListener("mousedown", onDocClick);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDocClick);
-      document.removeEventListener("keydown", onKey);
-    };
+    return () => document.removeEventListener("mousedown", onDocClick);
   }, [open]);
 
-  const current = LANGUAGES.find((item) => item.id === lang) ?? LANGUAGES[0];
+  useEffect(() => {
+    if (!open || !enterOnOpen.current) return;
+    enterOnOpen.current = false;
+    const items = options();
+    const selected = items.find((item) => item.getAttribute("aria-checked") === "true");
+    (selected ?? items[0])?.focus({ preventScroll: true });
+  }, [open]);
+
+  const close = (restoreFocus: boolean) => {
+    setOpen(false);
+    if (restoreFocus) triggerRef.current?.focus({ preventScroll: true });
+  };
 
   const select = (next: Lang) => {
     setLang(next);
-    setOpen(false);
+    close(true);
   };
 
+  const onTriggerClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
+    if (open) {
+      close(false);
+      return;
+    }
+    enterOnOpen.current = event.detail === 0;
+    setOpen(true);
+  };
+
+  const onTriggerKeyDown = (event: ReactKeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      enterOnOpen.current = true;
+      if (open) {
+        const items = options();
+        (event.key === "ArrowDown" ? items[0] : items[items.length - 1])?.focus({ preventScroll: true });
+      } else {
+        setOpen(true);
+      }
+    } else if (event.key === "Escape" && open) {
+      event.preventDefault();
+      close(true);
+    }
+  };
+
+  const onMenuKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      close(true);
+      return;
+    }
+    if (event.key === "Tab") {
+      close(true);
+      return;
+    }
+    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+    const items = options();
+    if (items.length === 0) return;
+    event.preventDefault();
+    const current = items.indexOf(document.activeElement as HTMLButtonElement);
+    let next = 0;
+    if (event.key === "End") next = items.length - 1;
+    else if (event.key === "Home") next = 0;
+    else if (current < 0) next = event.key === "ArrowDown" ? 0 : items.length - 1;
+    else next = (current + (event.key === "ArrowUp" ? -1 : 1) + items.length) % items.length;
+    items[next]?.focus({ preventScroll: true });
+  };
+
+  const current = LANGUAGES.find((item) => item.id === lang) ?? LANGUAGES[0];
+
   return (
-    <div ref={ref} className={`relative ${className}`}>
+    <div ref={rootRef} className={`relative ${className}`}>
       <button
+        ref={triggerRef}
+        id={triggerId}
         type="button"
         aria-label={`${current.label} · ${t("common.switchLanguage")}`}
         aria-haspopup="menu"
         aria-expanded={open}
-        onClick={() => setOpen((value) => !value)}
+        aria-controls={menuId}
+        onClick={onTriggerClick}
+        onKeyDown={onTriggerKeyDown}
         className={`flex items-center rounded-full border font-extrabold transition ${size} ${styles.trigger}`}
       >
-        <Languages className={iconSize} />
+        <Languages className={iconSize} aria-hidden="true" />
         {current.label}
         <ChevronDown
           className={`${iconSize} transition ${open ? "rotate-180" : ""}`}
@@ -88,28 +166,33 @@ export default function LanguageSwitcher({
       </button>
       {open && (
         <div
+          ref={menuRef}
+          id={menuId}
           role="menu"
-          aria-label={t("common.language")}
+          aria-labelledby={triggerId}
+          onKeyDown={onMenuKeyDown}
           className={`absolute right-0 top-12 z-50 w-40 overflow-hidden rounded-2xl border p-1.5 backdrop-blur-xl ${styles.panel}`}
         >
-          {LANGUAGES.map((option) => {
-            const selected = option.id === lang;
-            return (
-              <button
-                key={option.id}
-                type="button"
-                role="menuitemradio"
-                aria-checked={selected}
-                onClick={() => select(option.id)}
-                className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-semibold transition ${
-                  selected ? styles.active : styles.idle
-                }`}
-              >
-                {option.label}
-                {selected ? <Check className="h-4 w-4" /> : null}
-              </button>
-            );
-          })}
+          <div role="group" aria-label={t("common.language")}>
+            {LANGUAGES.map((option) => {
+              const selected = option.id === lang;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  role="menuitemradio"
+                  aria-checked={selected}
+                  onClick={() => select(option.id)}
+                  className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-semibold transition ${
+                    selected ? styles.active : styles.idle
+                  }`}
+                >
+                  {option.label}
+                  {selected ? <Check className="h-4 w-4" aria-hidden="true" /> : null}
+                </button>
+              );
+            })}
+          </div>
         </div>
       )}
     </div>
