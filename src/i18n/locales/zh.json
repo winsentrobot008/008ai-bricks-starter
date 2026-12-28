@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "title": "008AI 积木起步套件",
+    "description": "开源网站地基：共享壳层积木、跟随系统的语言切换与支付接入模板。"
+  },
+  "common": {
+    "switchLanguage": "切换语言",
+    "language": "语言",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单",
+    "primaryNav": "主导航",
+    "brandTag": "积木起步套件",
+    "developerBadge": "开发者 API",
+    "backHome": "返回首页"
+  },
+  "menu": {
+    "home": "首页",
+    "pricing": "定价",
+    "developers": "开发者"
+  },
+  "home": {
+    "eyebrow": "共享地基",
+    "title": "一套壳层，一份语言状态，可复用积木",
+    "body": "每个页面都挂载共享页头或独立壳层，因此语言入口不会缺失，所有可见文案都来自词典文件。",
+    "cardShellTitle": "壳层积木",
+    "cardShellBody": "ShellHeader、StandaloneShell 与 LanguageSwitcher 共享同一套页头契约与语言状态。",
+    "cardLanguageTitle": "跟随系统语言",
+    "cardLanguageBody": "解析顺序为：显式选择、NEXT_LOCALE Cookie、浏览器语言列表、默认英文。",
+    "cardCurrencyTitle": "币种隔离",
+    "cardCurrencyBody": "切换网站语言绝不会改变结算币种，结账仅支持 USD、EUR 与 SEK。"
+  },
+  "pricing": {
+    "eyebrow": "支付模板",
+    "title": "结算币种相互隔离的定价页",
+    "body": "选择套餐与结算币种。上方切换语言不会影响这里的币种选择。",
+    "currencyLabel": "结算币种",
+    "currencyNotice": "当前结算币种为 {currency}；切换网站语言不会改变它。",
+    "singleName": "单次版",
+    "singleDesc": "适用于单项目的单次付费模板套餐。",
+    "creatorName": "创作者版",
+    "creatorDesc": "适用于持续创作的单次付费模板套餐。",
+    "payStripe": "使用 Stripe Checkout 支付",
+    "payPaypal": "使用 PayPal 支付",
+    "working": "正在跳转…",
+    "notConfigured": "演示环境尚未配置支付。请在 .env.local 中填写服务端支付密钥后启用结账。",
+    "error": "无法发起结账，请稍后重试。"
+  },
+  "billing": {
+    "checkoutTitle": "结账",
+    "checkoutNote": "服务端路由会在调用支付渠道前校验套餐与币种。",
+    "providerStripe": "Stripe",
+    "providerPaypal": "PayPal"
+  },
+  "developers": {
+    "eyebrow": "独立壳层",
+    "title": "工具页面同样保留语言切换",
+    "body": "StandaloneShell 用于 API Key、错误页等聚焦型工具页面，无需完整导航即可挂载同一个语言控件。",
+    "keyLabel": "示例 API Key 占位符",
+    "keyPlaceholder": "your_api_key_here"
+  },
+  "modules": {}
+}

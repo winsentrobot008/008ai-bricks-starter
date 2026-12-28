@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/008ai-brick-1.json",
+  "title": "008AI Brick Manifest v1 (starter sample)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "name",
+    "version",
+    "tier",
+    "status",
+    "owner",
+    "enabled",
+    "switch",
+    "location",
+    "mounts",
+    "capabilities",
+    "billing",
+    "lifecycle",
+    "isolation"
+  ],
+  "properties": {
+    "schema": { "const": "008ai.brick/1" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{2,40}$" },
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "tier": {
+      "enum": ["tier1-module", "tier2-app", "ui-brick", "internal", "shelf", "tool", "archived"]
+    },
+    "status": { "enum": ["live", "preview", "migrating", "deprecated", "retired"] },
+    "owner": { "type": "string", "minLength": 1 },
+    "enabled": { "type": "boolean" },
+    "switch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["env", "default", "off_behavior"],
+      "properties": {
+        "env": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]+$" },
+        "default": { "type": "boolean" },
+        "off_behavior": {
+          "enum": ["hide-card-and-404-route", "hide-card-and-503-route", "hide-card-only"]
+        }
+      }
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "path"],
+      "properties": {
+        "kind": { "enum": ["in-repo", "external"] },
+        "path": { "type": "string", "minLength": 1 },
+        "deploy": { "type": "string" }
+      }
+    },
+    "mounts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slot"],
+        "properties": {
+          "slot": {
+            "enum": [
+              "home.tile",
+              "store.card",
+              "pricing.card",
+              "route",
+              "api.module",
+              "footer.link",
+              "tools.slot",
+              "docs.entry",
+              "feedback.widget"
+            ]
+          },
+          "position": { "type": "number" },
+          "path": { "type": "string" },
+          "label": { "type": "string" },
+          "planned": { "type": "boolean" },
+          "requires": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "capabilities": { "type": "array" },
+    "billing": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["model", "unit", "currencies", "refund", "metering", "failure_refunds_credit"],
+          "properties": {
+            "model": { "enum": ["per_call", "credits_pack", "one_time", "subscription", "free"] },
+            "unit": { "type": "string", "minLength": 1 },
+            "currencies": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "enum": ["USD", "EUR", "SEK"] }
+            },
+            "refund": {
+              "type": "object",
+              "required": ["window_days", "first_purchase_only"],
+              "properties": {
+                "window_days": { "const": 14 },
+                "first_purchase_only": { "type": "boolean" }
+              }
+            },
+            "metering": { "enum": ["reserve-settle-refund", "external"] },
+            "failure_refunds_credit": { "type": "boolean" }
+          }
+        }
+      ]
+    },
+    "lifecycle": { "type": "object" },
+    "isolation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cross_imports", "provider_secrets_in_app", "separate_balance"],
+      "properties": {
+        "cross_imports": { "type": "boolean" },
+        "provider_secrets_in_app": { "type": "boolean" },
+        "separate_balance": { "type": "boolean" },
+        "host_imports_allowed": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "ui": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "layer", "isolation"],
+      "properties": {
+        "schema": { "const": "008ai.ui-brick/1" },
+        "layer": { "enum": ["shell", "optional"] },
+        "props_schema": { "type": "string", "minLength": 1 },
+        "data_sources": { "type": "array", "items": { "type": "string" } },
+        "slots": { "type": "array", "items": { "type": "string" } },
+        "render_mode": { "enum": ["server", "client", "hybrid"] },
+        "isolation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cross_imports", "provider_secrets_in_app", "separate_balance"],
+          "properties": {
+            "cross_imports": { "type": "boolean" },
+            "provider_secrets_in_app": { "type": "boolean" },
+            "separate_balance": { "type": "boolean" },
+            "host_imports_allowed": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    }
+  }
+}

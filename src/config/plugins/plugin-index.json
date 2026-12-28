@@ -1,0 +1,99 @@
+{
+  "schema": "008ai.plugin-index/1",
+  "version": "0.1.0",
+  "defaults": {
+    "defaultEnabled": false,
+    "unknownIdEnabled": false,
+    "coreCannotBeDisabled": true
+  },
+  "plugins": [
+    {
+      "id": "site-header",
+      "name": "Shared Site Header",
+      "version": "1.0.0",
+      "tier": "ui-brick",
+      "status": "live",
+      "owner": "platform",
+      "core": false,
+      "defaultEnabled": true,
+      "layer": "shell",
+      "switchEnv": "SITE_HEADER_ENABLED",
+      "legacySwitchEnv": "BRICK_SITE_HEADER_ENABLED",
+      "envPrefix": "SITE_HEADER_",
+      "module": false,
+      "mounts": [
+        { "slot": "route", "path": "/" },
+        { "slot": "route", "path": "/pricing" },
+        { "slot": "route", "path": "/developers" }
+      ],
+      "entrypoint": "/",
+      "health": null,
+      "billing": null,
+      "upstream": null,
+      "storage": { "database": "none", "storagePrefix": null },
+      "source": { "kind": "embedded", "path": "src/components/shell/ShellHeader.tsx" },
+      "notes": "Shell layer is the controlled default-on exception; ordinary non-core bricks stay default-off.",
+      "kind": "ui"
+    },
+    {
+      "id": "language-switcher",
+      "name": "Shared Language Switcher",
+      "version": "1.0.0",
+      "tier": "ui-brick",
+      "status": "live",
+      "owner": "platform",
+      "core": false,
+      "defaultEnabled": true,
+      "layer": "shell",
+      "switchEnv": "LANGUAGE_SWITCHER_ENABLED",
+      "legacySwitchEnv": "BRICK_LANGUAGE_SWITCHER_ENABLED",
+      "envPrefix": "LANGUAGE_SWITCHER_",
+      "module": false,
+      "mounts": [
+        { "slot": "route", "path": "/" },
+        { "slot": "route", "path": "/pricing" },
+        { "slot": "route", "path": "/developers" }
+      ],
+      "entrypoint": "src/components/shell/LanguageSwitcher.tsx",
+      "health": null,
+      "billing": null,
+      "upstream": null,
+      "storage": { "database": "none", "storagePrefix": null },
+      "source": { "kind": "embedded", "path": "src/components/shell/LanguageSwitcher.tsx" },
+      "notes": "One language control for every mounted route; defaults follow the system language when no explicit choice is stored.",
+      "kind": "ui"
+    },
+    {
+      "id": "standalone-shell",
+      "name": "Standalone Utility Shell",
+      "version": "1.0.0",
+      "tier": "ui-brick",
+      "status": "live",
+      "owner": "platform",
+      "core": false,
+      "defaultEnabled": true,
+      "layer": "shell",
+      "switchEnv": "STANDALONE_SHELL_ENABLED",
+      "legacySwitchEnv": "BRICK_STANDALONE_SHELL_ENABLED",
+      "envPrefix": "STANDALONE_SHELL_",
+      "module": false,
+      "mounts": [
+        { "slot": "route", "path": "/developers", "label": "standalone utility shell" }
+      ],
+      "entrypoint": "src/components/shell/StandaloneShell.tsx",
+      "health": null,
+      "billing": null,
+      "upstream": null,
+      "storage": { "database": "none", "storagePrefix": null },
+      "source": { "kind": "embedded", "path": "src/components/shell/StandaloneShell.tsx" },
+      "notes": "Focused shell for API keys, error and other utility pages; still mounts the shared language switcher.",
+      "kind": "ui"
+    }
+  ],
+  "resolution": {
+    "precedence": ["env(switchEnv)", "env(legacySwitchEnv)", "plugin.defaultEnabled", "false"],
+    "unknownId": false,
+    "truthy": ["1", "true", "yes", "on"],
+    "falsy": ["0", "false", "no", "off"]
+  }
+}

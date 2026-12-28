@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "title": "008AI Bricks Starter",
+    "description": "Open website foundation with shared shell bricks, system-following language switching, and payment templates."
+  },
+  "common": {
+    "switchLanguage": "Switch language",
+    "language": "Language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "primaryNav": "Primary navigation",
+    "brandTag": "Bricks Starter",
+    "developerBadge": "Developer API",
+    "backHome": "Back to home"
+  },
+  "menu": {
+    "home": "Home",
+    "pricing": "Pricing",
+    "developers": "Developers"
+  },
+  "home": {
+    "eyebrow": "Shared foundation",
+    "title": "One shell, one language state, reusable bricks",
+    "body": "Every page mounts the shared header or standalone shell, so the language control is never missing and every visible string comes from a locale dictionary.",
+    "cardShellTitle": "Shell bricks",
+    "cardShellBody": "ShellHeader, StandaloneShell and LanguageSwitcher share one header contract and one language state.",
+    "cardLanguageTitle": "System language",
+    "cardLanguageBody": "Explicit choice first, then the NEXT_LOCALE cookie, then the browser language list, then English.",
+    "cardCurrencyTitle": "Currency isolation",
+    "cardCurrencyBody": "Switching the site language never changes the settlement currency. Checkout supports USD, EUR and SEK only."
+  },
+  "pricing": {
+    "eyebrow": "Payment template",
+    "title": "Pricing with isolated billing currency",
+    "body": "Pick a plan and a settlement currency. The language switch above does not touch this selection.",
+    "currencyLabel": "Settlement currency",
+    "currencyNotice": "Billing currency is {currency}; changing the site language never changes it.",
+    "singleName": "Single",
+    "singleDesc": "One-time template plan for a single project.",
+    "creatorName": "Creator",
+    "creatorDesc": "One-time template plan for ongoing work.",
+    "payStripe": "Pay with Stripe Checkout",
+    "payPaypal": "Pay with PayPal",
+    "working": "Redirecting…",
+    "notConfigured": "Payments are not configured in this demo. Add server-side provider keys to .env.local to enable checkout.",
+    "error": "Checkout could not be started. Please try again."
+  },
+  "billing": {
+    "checkoutTitle": "Checkout",
+    "checkoutNote": "Server routes validate the plan and the currency before calling the provider.",
+    "providerStripe": "Stripe",
+    "providerPaypal": "PayPal"
+  },
+  "developers": {
+    "eyebrow": "Standalone shell",
+    "title": "Utility pages keep the language switcher",
+    "body": "StandaloneShell is the focused layout for API keys, error pages and other utility surfaces. It mounts the same language control without the full navigation.",
+    "keyLabel": "Example API key placeholder",
+    "keyPlaceholder": "your_api_key_here"
+  },
+  "modules": {}
+}

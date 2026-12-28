@@ -1,0 +1,158 @@
+[
+  {
+    "schema": "008ai.brick/1",
+    "id": "site-header",
+    "name": "Shared Site Header",
+    "version": "1.0.0",
+    "tier": "ui-brick",
+    "status": "live",
+    "owner": "platform",
+    "enabled": true,
+    "switch": {
+      "env": "BRICK_SITE_HEADER_ENABLED",
+      "default": true,
+      "off_behavior": "hide-card-only"
+    },
+    "location": {
+      "kind": "in-repo",
+      "path": "src/components/shell/ShellHeader.tsx"
+    },
+    "mounts": [
+      { "slot": "route", "path": "/" },
+      { "slot": "route", "path": "/pricing" },
+      { "slot": "route", "path": "/developers" }
+    ],
+    "capabilities": [],
+    "billing": null,
+    "lifecycle": {},
+    "isolation": {
+      "cross_imports": false,
+      "provider_secrets_in_app": false,
+      "separate_balance": false,
+      "host_imports_allowed": [
+        "@/components/shell/LanguageSwitcher",
+        "@/i18n/LanguageProvider"
+      ]
+    },
+    "ui": {
+      "schema": "008ai.ui-brick/1",
+      "layer": "shell",
+      "data_sources": [],
+      "slots": ["brand", "nav", "language", "account", "mobile-menu"],
+      "render_mode": "client",
+      "isolation": {
+        "cross_imports": false,
+        "provider_secrets_in_app": false,
+        "separate_balance": false,
+        "host_imports_allowed": [
+          "@/components/shell/LanguageSwitcher",
+          "@/i18n/LanguageProvider"
+        ]
+      }
+    }
+  },
+  {
+    "schema": "008ai.brick/1",
+    "id": "language-switcher",
+    "name": "Shared Language Switcher",
+    "version": "1.0.0",
+    "tier": "ui-brick",
+    "status": "live",
+    "owner": "platform",
+    "enabled": true,
+    "switch": {
+      "env": "BRICK_LANGUAGE_SWITCHER_ENABLED",
+      "default": true,
+      "off_behavior": "hide-card-only"
+    },
+    "location": {
+      "kind": "in-repo",
+      "path": "src/components/shell/LanguageSwitcher.tsx"
+    },
+    "mounts": [
+      { "slot": "route", "path": "/" },
+      { "slot": "route", "path": "/pricing" },
+      { "slot": "route", "path": "/developers" }
+    ],
+    "capabilities": [],
+    "billing": null,
+    "lifecycle": {},
+    "isolation": {
+      "cross_imports": false,
+      "provider_secrets_in_app": false,
+      "separate_balance": false,
+      "host_imports_allowed": [
+        "@/i18n/LanguageProvider",
+        "@/i18n/config"
+      ]
+    },
+    "ui": {
+      "schema": "008ai.ui-brick/1",
+      "layer": "shell",
+      "data_sources": [],
+      "slots": ["trigger", "menu"],
+      "render_mode": "client",
+      "isolation": {
+        "cross_imports": false,
+        "provider_secrets_in_app": false,
+        "separate_balance": false,
+        "host_imports_allowed": [
+          "@/i18n/LanguageProvider",
+          "@/i18n/config"
+        ]
+      }
+    }
+  },
+  {
+    "schema": "008ai.brick/1",
+    "id": "standalone-shell",
+    "name": "Standalone Utility Shell",
+    "version": "1.0.0",
+    "tier": "ui-brick",
+    "status": "live",
+    "owner": "platform",
+    "enabled": true,
+    "switch": {
+      "env": "BRICK_STANDALONE_SHELL_ENABLED",
+      "default": true,
+      "off_behavior": "hide-card-only"
+    },
+    "location": {
+      "kind": "in-repo",
+      "path": "src/components/shell/StandaloneShell.tsx"
+    },
+    "mounts": [
+      { "slot": "route", "path": "/developers", "label": "standalone utility shell" }
+    ],
+    "capabilities": [],
+    "billing": null,
+    "lifecycle": {},
+    "isolation": {
+      "cross_imports": false,
+      "provider_secrets_in_app": false,
+      "separate_balance": false,
+      "host_imports_allowed": [
+        "next/link",
+        "@/components/shell/LanguageSwitcher",
+        "@/i18n/LanguageProvider"
+      ]
+    },
+    "ui": {
+      "schema": "008ai.ui-brick/1",
+      "layer": "shell",
+      "data_sources": ["src/components/shell/StandaloneShell.tsx"],
+      "slots": ["brand", "badge", "language"],
+      "render_mode": "client",
+      "isolation": {
+        "cross_imports": false,
+        "provider_secrets_in_app": false,
+        "separate_balance": false,
+        "host_imports_allowed": [
+          "next/link",
+          "@/components/shell/LanguageSwitcher",
+          "@/i18n/LanguageProvider"
+        ]
+      }
+    }
+  }
+]

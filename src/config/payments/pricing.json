@@ -1,0 +1,26 @@
+{
+  "schema": "starter.pricing/1",
+  "note": "Sample amounts in minor units (cents / öre). Replace with your own prices; keep only USD, EUR and SEK.",
+  "plans": [
+    {
+      "id": "single",
+      "labelKey": "single",
+      "prices": { "USD": 490, "EUR": 490, "SEK": 5900 },
+      "priceIdEnv": {
+        "USD": "STRIPE_PRICE_SINGLE_USD",
+        "EUR": "STRIPE_PRICE_SINGLE_EUR",
+        "SEK": "STRIPE_PRICE_SINGLE_SEK"
+      }
+    },
+    {
+      "id": "creator",
+      "labelKey": "creator",
+      "prices": { "USD": 990, "EUR": 990, "SEK": 11900 },
+      "priceIdEnv": {
+        "USD": "STRIPE_PRICE_CREATOR_USD",
+        "EUR": "STRIPE_PRICE_CREATOR_EUR",
+        "SEK": "STRIPE_PRICE_CREATOR_SEK"
+      }
+    }
+  ]
+}
