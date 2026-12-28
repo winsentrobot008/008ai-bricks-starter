@@ -6,8 +6,7 @@ import {
   pickAcceptLanguageLang,
   resolveLang,
 } from "@/i18n/config";
-import en from "@/i18n/locales/en.json";
-import zh from "@/i18n/locales/zh.json";
+import { DICTIONARIES } from "@/i18n/dictionaries";
 import "./globals.css";
 
 /**
@@ -20,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const lang = cookieLang
     ? resolveLang(cookieLang)
     : pickAcceptLanguageLang(headerStore.get("accept-language"));
-  const dict = lang === "zh" ? zh : en;
+  const dict = DICTIONARIES[lang];
   return {
     title: dict.meta.title,
     description: dict.meta.description,

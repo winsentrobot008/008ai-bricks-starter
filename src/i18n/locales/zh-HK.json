@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "title": "008AI 積木起步套件",
+    "description": "開源網站地基：共享外殼積木、跟隨系統的語言切換與支付接入範本。"
+  },
+  "common": {
+    "switchLanguage": "切換語言",
+    "language": "語言",
+    "openMenu": "開啟選單",
+    "closeMenu": "關閉選單",
+    "primaryNav": "主導覽",
+    "brandTag": "積木起步套件",
+    "developerBadge": "開發者 API",
+    "backHome": "返回主頁"
+  },
+  "menu": {
+    "home": "主頁",
+    "pricing": "定價",
+    "developers": "開發者"
+  },
+  "home": {
+    "eyebrow": "共享地基",
+    "title": "一套外殼，一份語言狀態，可重用積木",
+    "body": "每個頁面都掛載共享頁首或獨立外殼，因此語言入口不會缺失，所有可見文字都來自詞典檔案。",
+    "cardShellTitle": "外殼積木",
+    "cardShellBody": "ShellHeader、StandaloneShell 與 LanguageSwitcher 共用同一套頁首契約與語言狀態。",
+    "cardLanguageTitle": "跟隨系統語言",
+    "cardLanguageBody": "解析次序為：明確選擇、NEXT_LOCALE Cookie、瀏覽器語言清單、預設英文。",
+    "cardCurrencyTitle": "幣種隔離",
+    "cardCurrencyBody": "切換網站語言絕不會改變結算幣種，結帳僅支援 USD、EUR 與 SEK。"
+  },
+  "pricing": {
+    "eyebrow": "支付範本",
+    "title": "結算幣種相互隔離的定價頁",
+    "body": "選擇方案與結算幣種。上方切換語言不會影響這裡的幣種選擇。",
+    "currencyLabel": "結算幣種",
+    "currencyNotice": "目前結算幣種為 {currency}；切換網站語言不會改變它。",
+    "singleName": "單次版",
+    "singleDesc": "適用於單一專案的單次付費範本方案。",
+    "creatorName": "創作者版",
+    "creatorDesc": "適用於持續創作的單次付費範本方案。",
+    "payStripe": "使用 Stripe Checkout 付款",
+    "payPaypal": "使用 PayPal 付款",
+    "working": "正在跳轉…",
+    "notConfigured": "示範環境尚未設定支付。請在 .env.local 填入伺服器端支付金鑰後啟用結帳。",
+    "error": "無法發起結帳，請稍後再試。"
+  },
+  "billing": {
+    "checkoutTitle": "結帳",
+    "checkoutNote": "伺服器路由會在呼叫支付渠道前校驗方案與幣種。",
+    "providerStripe": "Stripe",
+    "providerPaypal": "PayPal"
+  },
+  "developers": {
+    "eyebrow": "獨立外殼",
+    "title": "工具頁面同樣保留語言切換",
+    "body": "StandaloneShell 用於 API Key、錯誤頁等聚焦型工具頁面，無需完整導覽即可掛載同一個語言控制項。",
+    "keyLabel": "範例 API Key 預留位置",
+    "keyPlaceholder": "your_api_key_here"
+  },
+  "modules": {}
+}

@@ -1,5 +1,7 @@
 # 008AI Bricks Starter
 
+English | [繁體中文](README.zh-HK.md)
+
 Open-source website foundation and brick system: shared shell components, a system-following language switcher, dictionary-driven copy with a static i18n gate, brick mount contracts, payment integration templates, a reusable Agent Skill and a scaffold CLI.
 
 ## What is inside
@@ -7,7 +9,7 @@ Open-source website foundation and brick system: shared shell components, a syst
 | Area | Path | Notes |
 | --- | --- | --- |
 | Shared shell | `src/components/shell/` | `ShellHeader`, `StandaloneShell`, `LanguageSwitcher` |
-| Language module | `src/i18n/` | `config.ts` resolver, `LanguageProvider`, `dictionaries.ts`, `locales/en.json`, `locales/zh.json` |
+| Language module | `src/i18n/` | `config.ts` resolver, `LanguageProvider`, `dictionaries.ts`, `locales/en.json`, `locales/zh.json`, `locales/zh-HK.json` |
 | i18n gate | `scripts/check-i18n-integrity.mjs` | Hardcoded-CJK, dictionary parity, placeholder and critical-key checks |
 | Brick contracts | `src/config/bricks/`, `src/config/plugins/` | `bricks.json`, `brick.schema.json`, `plugin-index.json` |
 | Payment templates | `src/lib/payments/`, `src/app/api/payments/` | Stripe Checkout (USD/EUR/SEK), PayPal Orders, webhook signature verification |
@@ -87,7 +89,7 @@ node tools/scaffold-brick.mjs --kind brick --id promo-banner --dry-run
 node tools/scaffold-brick.mjs --kind app --id report-studio --route=report-studio
 ```
 
-Generated bricks are optional and default-off until reviewed and enabled. The CLI updates both dictionaries, both registries, and adds the new route to the `language-switcher` mount list for sub-apps.
+Generated bricks are optional and default-off until reviewed and enabled. The CLI updates every dictionary under `src/i18n/locales/`, both registries, and adds the new route to the `language-switcher` mount list for sub-apps.
 
 ## Agent Skill
 

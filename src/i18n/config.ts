@@ -11,6 +11,7 @@
 export const LANGUAGES = [
   { id: "en", label: "EN", speech: "en-US" },
   { id: "zh", label: "\u4e2d\u6587", speech: "zh-CN" },
+  { id: "zh-HK", label: "\u7e41\u9ad4\u4e2d\u6587", speech: "zh-HK" },
 ] as const;
 
 export type Lang = (typeof LANGUAGES)[number]["id"];
@@ -27,10 +28,19 @@ export const LANG_LEGACY_STORAGE_KEY = "legacy_app_lang";
 export const LANG_COOKIE_KEY = "NEXT_LOCALE";
 export const LANG_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
-/** Anything starting with "zh" maps to the Chinese dictionary. */
+/** Traditional Chinese tags: zh-Hant*, zh-HK, zh-MO, zh-TW map to zh-HK. */
+function isTraditionalZh(value: string): boolean {
+  return /^zh-(hant|hk|mo|tw)(-|$)/.test(value);
+}
+
+/** Maps a BCP-47 tag to a supported locale; any other tag maps to English. */
 export function resolveLang(raw: string | null | undefined): Lang {
   const value = String(raw || "").trim().toLowerCase();
-  return value.startsWith("zh") ? "zh" : DEFAULT_LANG;
+  if (!value) return DEFAULT_LANG;
+  if (isTraditionalZh(value)) return "zh-HK";
+  if (value.startsWith("zh")) return "zh";
+  if (value.startsWith("en")) return "en";
+  return DEFAULT_LANG;
 }
 
 function readStoredLang(key: string): string | null {
@@ -72,6 +82,7 @@ export function resolveLangFromList(langs: readonly string[]): Lang | null {
   for (const raw of langs) {
     const value = String(raw || "").trim().toLowerCase();
     if (!value) continue;
+    if (isTraditionalZh(value)) return "zh-HK";
     if (value.startsWith("zh")) return "zh";
     if (value.startsWith("en")) return "en";
   }
@@ -119,6 +130,7 @@ export function persistLang(lang: Lang): void {
 
 /** BCP-47 tag applied to <html lang> so screen readers and fonts follow the choice. */
 export function htmlLang(lang: Lang): string {
+  if (lang === "zh-HK") return "zh-HK";
   return lang === "zh" ? "zh-CN" : "en";
 }
 

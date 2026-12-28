@@ -156,6 +156,50 @@ export function checkI18nIntegrity(appDir) {
     });
   }
 
+  const extraLocaleFiles = fs
+    .readdirSync(localesDir)
+    .filter((name) => name.endsWith(".json") && name !== "en.json" && name !== "zh.json")
+    .sort();
+  for (const file of extraLocaleFiles) {
+    const dict = flatten(JSON.parse(fs.readFileSync(path.join(localesDir, file), "utf8")));
+    const missing = Object.keys(en).filter((key) => !(key in dict));
+    const extra = Object.keys(dict).filter((key) => !(key in en));
+    if (missing.length || extra.length) {
+      problems.push({
+        code: "ERR_I18N_DICT_PARITY",
+        detail: `en/${file} key sets differ - missing in ${file}: [${missing.join(", ")}]; not in en.json: [${extra.join(", ")}]`,
+      });
+    }
+    for (const key of Object.keys(en)) {
+      if (!(key in dict)) continue;
+      const expected = placeholders(en[key]);
+      const actual = placeholders(dict[key]);
+      const missingVars = [...expected].filter((name) => !actual.has(name));
+      const extraVars = [...actual].filter((name) => !expected.has(name));
+      if (missingVars.length || extraVars.length) {
+        problems.push({
+          code: "ERR_I18N_PLACEHOLDER_MISMATCH",
+          detail: `${key} placeholder drift - missing in ${file}: [${missingVars.join(", ")}]; extra in ${file}: [${extraVars.join(", ")}]`,
+        });
+      }
+      if (/\{\{|\}\}/.test(dict[key])) {
+        problems.push({
+          code: "ERR_I18N_PLACEHOLDER_SYNTAX",
+          detail: `${key} in ${file} uses double-brace placeholders; the runtime interpolates single braces`,
+        });
+      }
+    }
+    for (const key of MUST_TRANSLATE) {
+      if (!(key in dict)) {
+        problems.push({ code: "ERR_I18N_DICT_PARITY", detail: `${key} is missing from ${file}` });
+      } else if (dict[key] === en[key]) {
+        problems.push({ code: "ERR_I18N_DICT_UNTRANSLATED", detail: `${key} is byte-identical in en.json and ${file}` });
+      } else if (!CJK.test(dict[key])) {
+        problems.push({ code: "ERR_I18N_DICT_UNTRANSLATED", detail: `${key} carries no Chinese characters in ${file}` });
+      }
+    }
+  }
+
   const enLeaks = Object.entries(en).filter(([, value]) => CJK.test(value)).map(([key]) => key);
   if (enLeaks.length) {
     problems.push({ code: "ERR_I18N_DICT_LEAK", detail: `en.json holds Chinese characters at: ${enLeaks.join(", ")}` });
@@ -241,7 +285,7 @@ export function checkI18nIntegrity(appDir) {
   return {
     ok: problems.length === 0,
     problems,
-    stats: { keys: Object.keys(en).length, uiFiles: files.length, referenced: referenced.size },
+    stats: { keys: Object.keys(en).length, uiFiles: files.length, referenced: referenced.size, locales: 2 + extraLocaleFiles.length },
   };
 }
 
@@ -257,7 +301,7 @@ function isDirectRun() {
 if (isDirectRun()) {
   const result = checkI18nIntegrity(path.resolve(process.cwd()));
   console.log("i18n integrity");
-  console.log(`dictionary keys ${result.stats.keys} | UI files scanned ${result.stats.uiFiles} | key references ${result.stats.referenced}`);
+  console.log(`dictionary keys ${result.stats.keys} | UI files scanned ${result.stats.uiFiles} | key references ${result.stats.referenced} | locales ${result.stats.locales}`);
   console.log("");
   if (result.ok) {
     console.log("PASS  no hardcoded CJK in the EN surface, dictionaries in sync");

@@ -6,6 +6,7 @@
 
 import en from "./locales/en.json";
 import zh from "./locales/zh.json";
+import zhHK from "./locales/zh-HK.json";
 import type { Lang } from "./config";
 
 export type Dictionary = typeof en;
@@ -13,4 +14,5 @@ export type Dictionary = typeof en;
 export const DICTIONARIES: Record<Lang, Dictionary> = {
   en,
   zh: zh as Dictionary,
+  "zh-HK": zhHK as Dictionary,
 };

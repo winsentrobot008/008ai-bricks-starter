@@ -131,6 +131,16 @@ export default function ${pascal}Module() {
 `;
 }
 
+function skeletonCopy(locale, title) {
+  if (locale === "zh") {
+    return { title: `${title}（待翻译）`, body: `${title} 积木骨架，请在各词典文件中替换这段文案。` };
+  }
+  if (locale === "zh-HK") {
+    return { title: `${title}（待翻譯）`, body: `${title} 積木骨架，請在各詞典檔案中替換這段文案。` };
+  }
+  return { title, body: `${title} brick skeleton. Replace this copy in the locale files.` };
+}
+
 function main() {
   const args = parseArgs(process.argv.slice(2));
   if (args.help) {
@@ -161,23 +171,32 @@ function main() {
 
   const bricksFile = path.join(root, "src/config/bricks/bricks.json");
   const indexFile = path.join(root, "src/config/plugins/plugin-index.json");
-  const enFile = path.join(root, "src/i18n/locales/en.json");
-  const zhFile = path.join(root, "src/i18n/locales/zh.json");
+  const localesDir = path.join(root, "src/i18n/locales");
+  const enFile = path.join(localesDir, "en.json");
+  const zhFile = path.join(localesDir, "zh.json");
   for (const file of [bricksFile, indexFile, enFile, zhFile]) {
     if (!fs.existsSync(file)) throw new Error(`Missing expected file: ${path.relative(root, file)}`);
   }
+  const localeFiles = fs
+    .readdirSync(localesDir)
+    .filter((name) => name.endsWith(".json"))
+    .sort()
+    .map((name) => path.join(localesDir, name));
 
   const bricks = readJson(bricksFile);
   const index = readJson(indexFile);
-  const en = readJson(enFile);
-  const zh = readJson(zhFile);
+  const locales = new Map(localeFiles.map((file) => [file, readJson(file)]));
+  const en = locales.get(enFile);
   if (!Array.isArray(bricks)) throw new Error("bricks.json must be an array");
   if (!Array.isArray(index.plugins)) throw new Error("plugin-index.json plugins must be an array");
   if (bricks.some((brick) => brick.id === id)) throw new Error(`Brick id already exists: ${id}`);
-  if (!en.modules || typeof en.modules !== "object") throw new Error("en.json must contain a modules object");
-  if (!zh.modules || typeof zh.modules !== "object") throw new Error("zh.json must contain a modules object");
-  if (`${camel}Title` in en.modules || `${camel}Body` in en.modules) {
-    throw new Error(`Dictionary keys already exist for: ${camel}`);
+  for (const [file, dict] of locales) {
+    if (!dict.modules || typeof dict.modules !== "object" || Array.isArray(dict.modules)) {
+      throw new Error(`${path.basename(file)} must contain a modules object`);
+    }
+    if (`${camel}Title` in dict.modules || `${camel}Body` in dict.modules) {
+      throw new Error(`Dictionary keys already exist for: ${camel}`);
+    }
   }
 
   const modulePath = `src/modules/${id}/index.tsx`;
@@ -252,17 +271,17 @@ function main() {
   };
 
   const enTitle = title;
-  const enBody = `${title} brick skeleton. Replace this copy in both locale files.`;
-  const zhTitle = `${title}（待翻译）`;
-  const zhBody = `${title} 积木骨架，请在两个词典文件中替换这段文案。`;
+  const enBody = `${title} brick skeleton. Replace this copy in each locale file.`;
 
   const plan = [];
   plan.push({ action: "write", file: modulePath });
   if (pageRel) plan.push({ action: "write", file: pageRel });
   plan.push({ action: "update", file: "src/config/bricks/bricks.json", detail: `add brick ${id}` });
   plan.push({ action: "update", file: "src/config/plugins/plugin-index.json", detail: `add plugin ${id}` });
-  plan.push({ action: "update", file: "src/i18n/locales/en.json", detail: `add modules.${camel}Title, modules.${camel}Body` });
-  plan.push({ action: "update", file: "src/i18n/locales/zh.json", detail: `add modules.${camel}Title, modules.${camel}Body` });
+  for (const file of localeFiles) {
+    const rel = path.relative(root, file).split(path.sep).join("/");
+    plan.push({ action: "update", file: rel, detail: `add modules.${camel}Title, modules.${camel}Body` });
+  }
   const switcherRoute =
     kind === "app"
       ? { action: "update", file: "src/config/bricks/bricks.json + plugin-index.json", detail: `mount language-switcher on ${route}` }
@@ -297,8 +316,12 @@ function main() {
   index.plugins.push(plugin);
   en.modules[`${camel}Title`] = enTitle;
   en.modules[`${camel}Body`] = enBody;
-  zh.modules[`${camel}Title`] = zhTitle;
-  zh.modules[`${camel}Body`] = zhBody;
+  for (const [file, dict] of locales) {
+    if (file === enFile) continue;
+    const copy = skeletonCopy(path.basename(file, ".json"), title);
+    dict.modules[`${camel}Title`] = copy.title;
+    dict.modules[`${camel}Body`] = copy.body;
+  }
 
   fs.mkdirSync(path.dirname(moduleFile), { recursive: true });
   fs.writeFileSync(moduleFile, brickSource(kind, id, pascal, camel, route), "utf8");
@@ -312,8 +335,7 @@ function main() {
   }
   writeJson(bricksFile, bricks);
   writeJson(indexFile, index);
-  writeJson(enFile, en);
-  writeJson(zhFile, zh);
+  for (const [file, dict] of locales) writeJson(file, dict);
 
   console.log("");
   console.log(`DONE  created ${modulePath}${pageRel ? ` and ${pageRel}` : ""}`);
