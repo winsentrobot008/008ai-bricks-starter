@@ -39,8 +39,8 @@ export async function POST(request: Request) {
     const session = await createStripeCheckoutSession({
       planId,
       currency,
-      successUrl: `${origin}/pricing?status=success`,
-      cancelUrl: `${origin}/pricing?status=cancelled`,
+      successUrl: `${origin}/checkout/success?provider=stripe`,
+      cancelUrl: `${origin}/checkout/cancel?provider=stripe`,
     });
     if (!session.url) throw new Error("CHECKOUT_FAILED");
     return NextResponse.json({ url: session.url });

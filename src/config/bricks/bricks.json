@@ -72,7 +72,10 @@
     "mounts": [
       { "slot": "route", "path": "/" },
       { "slot": "route", "path": "/pricing" },
-      { "slot": "route", "path": "/developers" }
+      { "slot": "route", "path": "/developers" },
+      { "slot": "route", "path": "/privacy" },
+      { "slot": "route", "path": "/checkout/success" },
+      { "slot": "route", "path": "/checkout/cancel" }
     ],
     "capabilities": [],
     "billing": null,
@@ -122,7 +125,10 @@
       "path": "src/components/shell/StandaloneShell.tsx"
     },
     "mounts": [
-      { "slot": "route", "path": "/developers", "label": "standalone utility shell" }
+      { "slot": "route", "path": "/developers", "label": "standalone utility shell" },
+      { "slot": "route", "path": "/privacy", "label": "privacy policy template" },
+      { "slot": "route", "path": "/checkout/success", "label": "checkout result template" },
+      { "slot": "route", "path": "/checkout/cancel", "label": "checkout result template" }
     ],
     "capabilities": [],
     "billing": null,
@@ -153,6 +159,278 @@
           "@/i18n/LanguageProvider"
         ]
       }
+    }
+  },
+  {
+    "schema": "008ai.brick/1",
+    "id": "checkout-result",
+    "name": "Checkout Result Pages",
+    "version": "1.0.0",
+    "tier": "ui-brick",
+    "status": "live",
+    "owner": "platform",
+    "enabled": false,
+    "switch": {
+      "env": "BRICK_CHECKOUT_RESULT_ENABLED",
+      "default": false,
+      "off_behavior": "hide-card-and-404-route"
+    },
+    "location": {
+      "kind": "in-repo",
+      "path": "src/app/checkout/success/page.tsx"
+    },
+    "mounts": [
+      { "slot": "route", "path": "/checkout/success" },
+      { "slot": "route", "path": "/checkout/cancel" }
+    ],
+    "capabilities": [],
+    "billing": null,
+    "lifecycle": {},
+    "isolation": {
+      "cross_imports": false,
+      "provider_secrets_in_app": false,
+      "separate_balance": false,
+      "host_imports_allowed": [
+        "next/link",
+        "@/components/shell/StandaloneShell",
+        "@/i18n/LanguageProvider"
+      ]
+    },
+    "ui": {
+      "schema": "008ai.ui-brick/1",
+      "layer": "optional",
+      "data_sources": [
+        "src/app/checkout/success/page.tsx",
+        "src/app/checkout/cancel/page.tsx"
+      ],
+      "slots": ["content", "actions"],
+      "render_mode": "client",
+      "isolation": {
+        "cross_imports": false,
+        "provider_secrets_in_app": false,
+        "separate_balance": false,
+        "host_imports_allowed": [
+          "next/link",
+          "@/components/shell/StandaloneShell",
+          "@/i18n/LanguageProvider"
+        ]
+      }
+    }
+  },
+  {
+    "schema": "008ai.brick/1",
+    "id": "privacy-policy",
+    "name": "Privacy Policy Page",
+    "version": "1.0.0",
+    "tier": "ui-brick",
+    "status": "live",
+    "owner": "platform",
+    "enabled": false,
+    "switch": {
+      "env": "BRICK_PRIVACY_POLICY_ENABLED",
+      "default": false,
+      "off_behavior": "hide-card-and-404-route"
+    },
+    "location": {
+      "kind": "in-repo",
+      "path": "src/app/privacy/page.tsx"
+    },
+    "mounts": [
+      { "slot": "route", "path": "/privacy" }
+    ],
+    "capabilities": [],
+    "billing": null,
+    "lifecycle": {},
+    "isolation": {
+      "cross_imports": false,
+      "provider_secrets_in_app": false,
+      "separate_balance": false,
+      "host_imports_allowed": [
+        "next/link",
+        "@/components/shell/StandaloneShell",
+        "@/i18n/LanguageProvider"
+      ]
+    },
+    "ui": {
+      "schema": "008ai.ui-brick/1",
+      "layer": "optional",
+      "data_sources": ["src/app/privacy/page.tsx"],
+      "slots": ["content", "sections", "back-link"],
+      "render_mode": "client",
+      "isolation": {
+        "cross_imports": false,
+        "provider_secrets_in_app": false,
+        "separate_balance": false,
+        "host_imports_allowed": [
+          "next/link",
+          "@/components/shell/StandaloneShell",
+          "@/i18n/LanguageProvider"
+        ]
+      }
+    }
+  },
+  {
+    "schema": "008ai.brick/1",
+    "id": "consent-banner",
+    "name": "Privacy Consent Banner",
+    "version": "1.0.0",
+    "tier": "ui-brick",
+    "status": "live",
+    "owner": "platform",
+    "enabled": false,
+    "switch": {
+      "env": "BRICK_CONSENT_BANNER_ENABLED",
+      "default": false,
+      "off_behavior": "hide-card-only"
+    },
+    "location": {
+      "kind": "in-repo",
+      "path": "src/components/compliance/ConsentBanner.tsx"
+    },
+    "mounts": [
+      { "slot": "footer.link", "path": "/privacy", "position": 1 }
+    ],
+    "capabilities": [],
+    "billing": null,
+    "lifecycle": {},
+    "isolation": {
+      "cross_imports": false,
+      "provider_secrets_in_app": false,
+      "separate_balance": false,
+      "host_imports_allowed": [
+        "next/link",
+        "@/i18n/LanguageProvider"
+      ]
+    },
+    "ui": {
+      "schema": "008ai.ui-brick/1",
+      "layer": "optional",
+      "data_sources": [],
+      "slots": ["banner", "actions"],
+      "render_mode": "client",
+      "isolation": {
+        "cross_imports": false,
+        "provider_secrets_in_app": false,
+        "separate_balance": false,
+        "host_imports_allowed": [
+          "next/link",
+          "@/i18n/LanguageProvider"
+        ]
+      }
+    }
+  },
+  {
+    "schema": "008ai.brick/1",
+    "id": "error-pages",
+    "name": "Error and Not-Found Pages",
+    "version": "1.0.0",
+    "tier": "ui-brick",
+    "status": "live",
+    "owner": "platform",
+    "enabled": false,
+    "switch": {
+      "env": "BRICK_ERROR_PAGES_ENABLED",
+      "default": false,
+      "off_behavior": "hide-card-only"
+    },
+    "location": {
+      "kind": "in-repo",
+      "path": "src/app/not-found.tsx"
+    },
+    "mounts": [
+      { "slot": "tools.slot", "path": "/not-found" }
+    ],
+    "capabilities": [],
+    "billing": null,
+    "lifecycle": {},
+    "isolation": {
+      "cross_imports": false,
+      "provider_secrets_in_app": false,
+      "separate_balance": false,
+      "host_imports_allowed": [
+        "next/link",
+        "@/components/shell/StandaloneShell",
+        "@/i18n/LanguageProvider"
+      ]
+    },
+    "ui": {
+      "schema": "008ai.ui-brick/1",
+      "layer": "optional",
+      "data_sources": ["src/app/not-found.tsx", "src/app/error.tsx"],
+      "slots": ["content", "actions"],
+      "render_mode": "client",
+      "isolation": {
+        "cross_imports": false,
+        "provider_secrets_in_app": false,
+        "separate_balance": false,
+        "host_imports_allowed": [
+          "next/link",
+          "@/components/shell/StandaloneShell",
+          "@/i18n/LanguageProvider"
+        ]
+      }
+    }
+  },
+  {
+    "schema": "008ai.brick/1",
+    "id": "auth-guard",
+    "name": "Session Guard Hook",
+    "version": "1.0.0",
+    "tier": "tool",
+    "status": "preview",
+    "owner": "platform",
+    "enabled": false,
+    "switch": {
+      "env": "BRICK_AUTH_GUARD_ENABLED",
+      "default": false,
+      "off_behavior": "hide-card-and-503-route"
+    },
+    "location": {
+      "kind": "in-repo",
+      "path": "src/lib/auth/guard.ts"
+    },
+    "mounts": [
+      { "slot": "api.module", "path": "/api/account/me" }
+    ],
+    "capabilities": [],
+    "billing": null,
+    "lifecycle": {},
+    "isolation": {
+      "cross_imports": false,
+      "provider_secrets_in_app": false,
+      "separate_balance": false,
+      "host_imports_allowed": []
+    }
+  },
+  {
+    "schema": "008ai.brick/1",
+    "id": "api-errors",
+    "name": "Unified API Response Helpers",
+    "version": "1.0.0",
+    "tier": "tool",
+    "status": "preview",
+    "owner": "platform",
+    "enabled": false,
+    "switch": {
+      "env": "BRICK_API_ERRORS_ENABLED",
+      "default": false,
+      "off_behavior": "hide-card-only"
+    },
+    "location": {
+      "kind": "in-repo",
+      "path": "src/lib/api/errors.ts"
+    },
+    "mounts": [
+      { "slot": "api.module", "path": "/api/account/me" }
+    ],
+    "capabilities": [],
+    "billing": null,
+    "lifecycle": {},
+    "isolation": {
+      "cross_imports": false,
+      "provider_secrets_in_app": false,
+      "separate_balance": false,
+      "host_imports_allowed": []
     }
   }
 ]

@@ -58,5 +58,54 @@
     "keyLabel": "Example API key placeholder",
     "keyPlaceholder": "your_api_key_here"
   },
+  "checkout": {
+    "badge": "Payment",
+    "successEyebrow": "Payment complete",
+    "successTitle": "Thank you for your order",
+    "successBody": "Your payment was accepted. Keep the receipt from your payment provider for your records.",
+    "cancelEyebrow": "Payment cancelled",
+    "cancelTitle": "Checkout was cancelled",
+    "cancelBody": "No charge was made. You can return to pricing and start checkout again whenever you are ready.",
+    "backToPricing": "Back to pricing",
+    "note": "The interface language and the billing currency are independent. Switching language never changes USD, EUR or SEK."
+  },
+  "privacy": {
+    "badge": "Compliance",
+    "eyebrow": "Compliance template",
+    "title": "Privacy policy",
+    "updated": "Last updated: placeholder date",
+    "intro": "This page is a GDPR-friendly starter template. Replace every placeholder with your own reviewed privacy notice before launch.",
+    "dataTitle": "Data we collect",
+    "dataBody": "When you use the site we may process basic technical data such as pages visited, browser language and, for payments, the details needed to fulfil an order.",
+    "consentTitle": "Consent and storage",
+    "consentBody": "Essential storage keeps your language and privacy choices. Optional analytics or marketing storage must stay off until the visitor opts in through the consent banner.",
+    "paymentsTitle": "Payments",
+    "paymentsBody": "Checkout is handled by Stripe or PayPal. Card data is entered on the provider's page and is never stored by this starter. Settlement currencies are limited to USD, EUR and SEK.",
+    "retentionTitle": "Retention",
+    "retentionBody": "Add the retention period for each data category here and delete data once it is no longer needed.",
+    "rightsTitle": "Your rights",
+    "rightsBody": "Visitors may request access, correction, export or deletion of their data, and may withdraw consent at any time.",
+    "contactTitle": "Contact",
+    "contactBody": "Replace this placeholder with your privacy contact and company details before launch. This starter ships without any real contact or account data."
+  },
+  "consent": {
+    "regionLabel": "Privacy choices",
+    "title": "Privacy choices",
+    "body": "We use essential storage for language and preferences. With your permission we may also use optional analytics storage. You can change your choice at any time.",
+    "accept": "Accept",
+    "decline": "Decline",
+    "privacyLink": "Privacy policy"
+  },
+  "errors": {
+    "notFoundBadge": "Not found",
+    "notFoundEyebrow": "404",
+    "notFoundTitle": "This page does not exist",
+    "notFoundBody": "The link may be broken or the page may have moved. Use the home link below to keep browsing.",
+    "errorBadge": "Error",
+    "errorEyebrow": "Something went wrong",
+    "errorTitle": "The page could not be displayed",
+    "errorBody": "Try again, or return to the home page. No technical details are shown here.",
+    "retry": "Try again"
+  },
   "modules": {}
 }

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { cookies, headers } from "next/headers";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
+import ConsentBanner from "@/components/compliance/ConsentBanner";
 import {
   LANG_COOKIE_KEY,
   pickAcceptLanguageLang,
@@ -41,7 +42,10 @@ export default function RootLayout({
         {/* One language state for every page. SSR and the first client render
             both emit English; LanguageProvider applies the stored or detected
             locale in an effect to keep hydration byte-identical. */}
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          {children}
+          <ConsentBanner />
+        </LanguageProvider>
       </body>
     </html>
   );

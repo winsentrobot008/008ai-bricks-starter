@@ -58,5 +58,54 @@
     "keyLabel": "範例 API Key 預留位置",
     "keyPlaceholder": "your_api_key_here"
   },
+  "checkout": {
+    "badge": "支付",
+    "successEyebrow": "付款完成",
+    "successTitle": "多謝你的訂單",
+    "successBody": "你的付款已獲接受。請保留支付渠道提供的收據以備查閱。",
+    "cancelEyebrow": "付款已取消",
+    "cancelTitle": "結帳已取消",
+    "cancelBody": "本次未產生任何扣款。你可以返回定價頁，準備好後重新發起結帳。",
+    "backToPricing": "返回定價",
+    "note": "介面語言與結算幣種彼此獨立，切換語言不會改變 USD、EUR 或 SEK。"
+  },
+  "privacy": {
+    "badge": "合規",
+    "eyebrow": "合規範本",
+    "title": "私隱政策",
+    "updated": "最後更新：預留日期",
+    "intro": "本頁為 GDPR 友好預留範本。上線前請把每處預留內容替換為經審閱的正式私隱聲明。",
+    "dataTitle": "我們收集的資料",
+    "dataBody": "使用本網站時，我們可能處理基本技術資料，例如曾瀏覽的頁面、瀏覽器語言，以及完成訂單所需的付款資料。",
+    "consentTitle": "同意與儲存",
+    "consentBody": "必要儲存用於記住你的語言與私隱選擇。可選的分析或營銷儲存必須保持關閉，直到訪客透過同意橫幅明確選擇開啟。",
+    "paymentsTitle": "付款",
+    "paymentsBody": "結帳由 Stripe 或 PayPal 處理。信用卡資料在支付渠道頁面輸入，本起步套件不會保存。結算幣種僅限 USD、EUR 與 SEK。",
+    "retentionTitle": "保存期限",
+    "retentionBody": "請在此填寫每類資料的保存期限，並在不再需要時刪除相關資料。",
+    "rightsTitle": "你的權利",
+    "rightsBody": "訪客可要求查閱、更正、匯出或刪除其資料，並可隨時撤回同意。",
+    "contactTitle": "聯絡方式",
+    "contactBody": "上線前請用你的私隱聯絡人與公司資料替換此預留內容。本起步套件不包含任何真實聯絡或帳戶資料。"
+  },
+  "consent": {
+    "regionLabel": "私隱選項",
+    "title": "私隱選項",
+    "body": "我們會使用必要儲存來記住語言與偏好。經你同意後，我們可能還會使用可選的分析儲存。你可以隨時更改選擇。",
+    "accept": "接受",
+    "decline": "拒絕",
+    "privacyLink": "私隱政策"
+  },
+  "errors": {
+    "notFoundBadge": "找不到頁面",
+    "notFoundEyebrow": "404",
+    "notFoundTitle": "此頁面不存在",
+    "notFoundBody": "連結可能已失效，或頁面已被移動。請使用下方連結返回主頁繼續瀏覽。",
+    "errorBadge": "發生錯誤",
+    "errorEyebrow": "發生問題",
+    "errorTitle": "頁面無法顯示",
+    "errorBody": "請重試，或返回主頁。此處不會顯示技術細節。",
+    "retry": "重試"
+  },
   "modules": {}
 }

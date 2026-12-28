@@ -39,8 +39,8 @@ export async function POST(request: Request) {
     const order = await createPayPalOrder({
       planId,
       currency,
-      returnUrl: `${origin}/pricing?status=success&provider=paypal`,
-      cancelUrl: `${origin}/pricing?status=cancelled&provider=paypal`,
+      returnUrl: `${origin}/checkout/success?provider=paypal`,
+      cancelUrl: `${origin}/checkout/cancel?provider=paypal`,
     });
     return NextResponse.json(order);
   } catch (error) {

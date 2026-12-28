@@ -58,5 +58,54 @@
     "keyLabel": "示例 API Key 占位符",
     "keyPlaceholder": "your_api_key_here"
   },
+  "checkout": {
+    "badge": "支付",
+    "successEyebrow": "支付完成",
+    "successTitle": "感谢你的订单",
+    "successBody": "你的付款已获接受。请保留支付渠道提供的收据以备查阅。",
+    "cancelEyebrow": "支付已取消",
+    "cancelTitle": "结账已取消",
+    "cancelBody": "本次未产生任何扣款。你可以返回定价页，准备好后重新发起结账。",
+    "backToPricing": "返回定价",
+    "note": "界面语言与结算币种彼此独立，切换语言不会改变 USD、EUR 或 SEK。"
+  },
+  "privacy": {
+    "badge": "合规",
+    "eyebrow": "合规模板",
+    "title": "隐私政策",
+    "updated": "最后更新：占位日期",
+    "intro": "本页为 GDPR 友好占位模板。上线前请把每一处占位内容替换为经审阅的正式隐私声明。",
+    "dataTitle": "我们收集的数据",
+    "dataBody": "使用本网站时，我们可能处理基础技术数据，例如访问过的页面、浏览器语言，以及完成订单所需的支付信息。",
+    "consentTitle": "同意与存储",
+    "consentBody": "必要存储用于记住你的语言与隐私选择。可选的分析或营销存储必须保持关闭，直到访客通过同意条幅明确选择开启。",
+    "paymentsTitle": "支付",
+    "paymentsBody": "结账由 Stripe 或 PayPal 处理。卡片资料在支付渠道页面输入，本起步套件不会保存。结算币种仅限 USD、EUR 与 SEK。",
+    "retentionTitle": "保存期限",
+    "retentionBody": "请在此填写每类数据的保存期限，并在不再需要时删除相应数据。",
+    "rightsTitle": "你的权利",
+    "rightsBody": "访客可要求查阅、更正、导出或删除其数据，并可随时撤回同意。",
+    "contactTitle": "联系方式",
+    "contactBody": "上线前请用你的隐私联系人与公司资料替换此占位内容。本起步套件不包含任何真实联系或账号数据。"
+  },
+  "consent": {
+    "regionLabel": "隐私选项",
+    "title": "隐私选项",
+    "body": "我们会使用必要存储来记住语言与偏好。经你同意后，我们可能还会使用可选的分析存储。你可以随时更改选择。",
+    "accept": "接受",
+    "decline": "拒绝",
+    "privacyLink": "隐私政策"
+  },
+  "errors": {
+    "notFoundBadge": "页面未找到",
+    "notFoundEyebrow": "404",
+    "notFoundTitle": "此页面不存在",
+    "notFoundBody": "链接可能已失效，或页面已被移动。请使用下方链接返回首页继续浏览。",
+    "errorBadge": "出错了",
+    "errorEyebrow": "出现问题",
+    "errorTitle": "页面无法显示",
+    "errorBody": "请重试，或返回首页。此处不会显示技术细节。",
+    "retry": "重试"
+  },
   "modules": {}
 }

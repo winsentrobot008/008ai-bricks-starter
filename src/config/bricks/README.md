@@ -14,6 +14,8 @@ Rules enforced by `npm run check:contracts`:
 5. Every `location.path` and `source.path` exists in the repository.
 6. Every page route under `src/app` (excluding `src/app/api`) is listed in the `language-switcher` route mounts, so no page can drop the language control.
 
+Template bricks shipped default-off: `checkout-result` (`/checkout/success`, `/checkout/cancel`), `privacy-policy` (`/privacy`), `consent-banner` (`ConsentBanner`), `error-pages` (`not-found.tsx`, `error.tsx`), `auth-guard` (`src/lib/auth/guard.ts`) and `api-errors` (`src/lib/api/errors.ts`). Each has a matching switch in `.env.example` (`BRICK_<ID>_ENABLED`).
+
 Generate a new brick or sub-app shell with:
 
 ```bash
